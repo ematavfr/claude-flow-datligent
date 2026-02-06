@@ -1,0 +1,83 @@
+{
+  "agents": {
+    "agent-1770383203242-1f9975": {
+      "agentId": "agent-1770383203242-1f9975",
+      "agentType": "coordinator",
+      "status": "idle",
+      "health": 1,
+      "taskCount": 0,
+      "config": {
+        "provider": "anthropic"
+      },
+      "createdAt": "2026-02-06T13:06:43.242Z",
+      "model": "sonnet",
+      "modelRoutedBy": "default"
+    },
+    "agent-1770383204848-nx7k5t": {
+      "agentId": "agent-1770383204848-nx7k5t",
+      "agentType": "architect",
+      "status": "idle",
+      "health": 1,
+      "taskCount": 0,
+      "config": {
+        "provider": "anthropic"
+      },
+      "createdAt": "2026-02-06T13:06:44.848Z",
+      "model": "opus",
+      "modelRoutedBy": "default"
+    },
+    "agent-1770383206392-xcg78l": {
+      "agentId": "agent-1770383206392-xcg78l",
+      "agentType": "coder",
+      "status": "idle",
+      "health": 1,
+      "taskCount": 0,
+      "config": {
+        "provider": "anthropic"
+      },
+      "createdAt": "2026-02-06T13:06:46.392Z",
+      "model": "sonnet",
+      "modelRoutedBy": "default"
+    },
+    "agent-1770383207965-pcx3ut": {
+      "agentId": "agent-1770383207965-pcx3ut",
+      "agentType": "tester",
+      "status": "idle",
+      "health": 1,
+      "taskCount": 0,
+      "config": {
+        "provider": "anthropic"
+      },
+      "createdAt": "2026-02-06T13:06:47.965Z",
+      "model": "sonnet",
+      "modelRoutedBy": "default"
+    },
+    "agent-1770383209537-s7w2ec": {
+      "agentId": "agent-1770383209537-s7w2ec",
+      "agentType": "reviewer",
+      "status": "idle",
+      "health": 1,
+      "taskCount": 0,
+      "config": {
+        "provider": "anthropic"
+      },
+      "createdAt": "2026-02-06T13:06:49.537Z",
+      "model": "sonnet",
+      "modelRoutedBy": "default"
+    },
+    "agent-1770383211135-6esybw": {
+      "agentId": "agent-1770383211135-6esybw",
+      "agentType": "researcher",
+      "status": "idle",
+      "health": 1,
+      "taskCount": 0,
+      "config": {
+        "provider": "anthropic"
+      },
+      "createdAt": "2026-02-06T13:06:51.135Z",
+      "model": "sonnet",
+      "modelRoutedBy": "default"
+    }
+  },
+  "version": "3.0.0"
+}
