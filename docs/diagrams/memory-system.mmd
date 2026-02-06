@@ -1,0 +1,102 @@
+---
+title: Claude-Flow - Système de Mémoire HNSW
+---
+
+flowchart TB
+    subgraph INPUT["📥 Entrée"]
+        STORE_REQ["memory store<br/>--key 'data/key'<br/>--value '{json}'"]
+        SEARCH_REQ["memory search<br/>--query 'semantic'"]
+    end
+
+    subgraph PROCESSING["⚙️ Traitement"]
+        direction TB
+
+        subgraph EMBEDDING["Génération Embedding"]
+            TEXT_INPUT["Texte d'entrée"]
+            TOKENIZER["Tokenizer"]
+            HASH_MODEL["Hash Model<br/>(fallback)"]
+            VECTOR_128["Vecteur 128-dim"]
+
+            TEXT_INPUT --> TOKENIZER
+            TOKENIZER --> HASH_MODEL
+            HASH_MODEL --> VECTOR_128
+        end
+
+        subgraph INDEXING["Indexation HNSW"]
+            HNSW_GRAPH["HNSW Graph<br/>(Hierarchical Navigable<br/>Small World)"]
+
+            LAYER_0["Layer 0<br/>(Base - tous les vecteurs)"]
+            LAYER_1["Layer 1<br/>(Sous-ensemble)"]
+            LAYER_2["Layer 2<br/>(Top - entrée)"]
+
+            LAYER_2 --> LAYER_1
+            LAYER_1 --> LAYER_0
+        end
+    end
+
+    subgraph STORAGE["💾 Stockage"]
+        direction TB
+
+        SQLITE[("SQLite<br/>memory.db")]
+        HNSW_FILE[("hnsw.index<br/>1.5 MB")]
+        METADATA[("hnsw.metadata.json")]
+
+        subgraph TABLES["Tables SQLite"]
+            T_ENTRIES["entries<br/>id, key, value, namespace"]
+            T_VECTORS["vectors<br/>id, embedding, entry_id"]
+            T_TAGS["tags<br/>id, name, entry_id"]
+        end
+    end
+
+    subgraph SEARCH["🔍 Recherche"]
+        direction TB
+
+        QUERY_VEC["Query Vector"]
+        APPROX_NN["Approximate NN<br/>O(log n)"]
+        CANDIDATES["Candidats Top-K"]
+        RERANK["Re-ranking<br/>Cosine Similarity"]
+        RESULTS["Résultats<br/>score: 0.76, 0.73..."]
+
+        QUERY_VEC --> APPROX_NN
+        APPROX_NN --> CANDIDATES
+        CANDIDATES --> RERANK
+        RERANK --> RESULTS
+    end
+
+    subgraph PERFORMANCE["📊 Performance"]
+        METRICS["Métriques HNSW"]
+        SPEED["150x - 12,500x<br/>plus rapide"]
+        COMPLEXITY["O(log n)<br/>vs O(n) linéaire"]
+        ACCURACY["Recall > 95%"]
+
+        METRICS --- SPEED
+        METRICS --- COMPLEXITY
+        METRICS --- ACCURACY
+    end
+
+    %% Flux Store
+    STORE_REQ --> TEXT_INPUT
+    VECTOR_128 --> HNSW_GRAPH
+    VECTOR_128 --> SQLITE
+    HNSW_GRAPH --> HNSW_FILE
+    SQLITE --> TABLES
+
+    %% Flux Search
+    SEARCH_REQ --> QUERY_VEC
+    HNSW_FILE --> APPROX_NN
+    RESULTS --> SEARCH_REQ
+
+    %% Performance link
+    APPROX_NN -.-> PERFORMANCE
+
+    %% Styles
+    style INPUT fill:#e3f2fd,stroke:#1565c0
+    style PROCESSING fill:#fff3e0,stroke:#e65100
+    style STORAGE fill:#f3e5f5,stroke:#7b1fa2
+    style SEARCH fill:#e8f5e9,stroke:#2e7d32
+    style PERFORMANCE fill:#fce4ec,stroke:#c2185b
+
+    style SQLITE fill:#2196f3,color:#fff
+    style HNSW_FILE fill:#ff9800,color:#fff
+    style VECTOR_128 fill:#4caf50,color:#fff
+    style RESULTS fill:#9c27b0,color:#fff

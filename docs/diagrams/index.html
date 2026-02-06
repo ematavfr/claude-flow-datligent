@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude-Flow Datligent - Diagrammes d'Architecture</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --primary: #1565c0;
+            --secondary: #7b1fa2;
+            --background: #f5f5f5;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--background);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        nav {
+            background: white;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #e3f2fd;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        section h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        section p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            padding: 1rem;
+        }
+
+        .mermaid svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🐝 Claude-Flow Datligent</h1>
+        <p>Diagrammes d'Architecture Multi-Agents</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#architecture">Architecture Globale</a></li>
+            <li><a href="#workflow">Workflow Séquence</a></li>
+            <li><a href="#components">Composants</a></li>
+            <li><a href="#topology">Topologies Swarm</a></li>
+            <li><a href="#memory">Système Mémoire</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="architecture">
+            <h2>🏗️ Architecture Globale</h2>
+            <p>Vue d'ensemble de l'architecture Claude-Flow avec tous ses composants : Swarm Engine, Agents, Memory System, Neural Layer, et Task Orchestration.</p>
+            <div class="mermaid">
+flowchart TB
+    subgraph USER["👤 Utilisateur"]
+        CLI["CLI Claude-Flow"]
+        CLAUDE_CODE["Claude Code"]
+    end
+
+    subgraph MCP_LAYER["🔌 Couche MCP"]
+        MCP_SERVER["MCP Server"]
+        MCP_TOOLS["MCP Tools<br/>swarm_init, agent_spawn<br/>task_orchestrate, memory_*"]
+    end
+
+    subgraph SWARM_ENGINE["🐝 Swarm Engine"]
+        TOPOLOGY["Topologies<br/>Mesh, Hierarchical<br/>Ring, Star, Adaptive"]
+        CONSENSUS["Consensus<br/>Raft, Byzantine<br/>Gossip, CRDT"]
+        MESSAGE_BUS["Message Bus"]
+    end
+
+    subgraph AGENTS["🤖 Agents"]
+        COORDINATOR["Coordinator"]
+        ARCHITECT["Architect"]
+        CODER["Coder"]
+        TESTER["Tester"]
+        REVIEWER["Reviewer"]
+        RESEARCHER["Researcher"]
+    end
+
+    subgraph TASK_SYSTEM["📋 Tasks"]
+        ROUTER["Intelligent Router"]
+        STRATEGY["Strategy Selector"]
+        MONITOR["Execution Monitor"]
+    end
+
+    subgraph MEMORY_SYSTEM["🧠 Memory HNSW"]
+        SQLITE["SQLite DB"]
+        HNSW["HNSW Index<br/>128-dim vectors"]
+        EMBEDDINGS["Embeddings"]
+    end
+
+    subgraph NEURAL["🧬 Neural"]
+        SONA["SONA"]
+        PATTERNS["Patterns"]
+    end
+
+    CLI --> MCP_SERVER
+    CLAUDE_CODE --> MCP_SERVER
+    MCP_SERVER --> MCP_TOOLS
+    MCP_TOOLS --> SWARM_ENGINE
+    MCP_TOOLS --> MEMORY_SYSTEM
+    MCP_TOOLS --> TASK_SYSTEM
+    TOPOLOGY --> MESSAGE_BUS
+    CONSENSUS --> MESSAGE_BUS
+    MESSAGE_BUS --> AGENTS
+    COORDINATOR --> CODER
+    COORDINATOR --> TESTER
+    CODER --> REVIEWER
+    ROUTER --> STRATEGY
+    STRATEGY --> AGENTS
+    MONITOR --> MEMORY_SYSTEM
+    SQLITE --> HNSW
+    EMBEDDINGS --> HNSW
+    MEMORY_SYSTEM --> NEURAL
+    NEURAL --> AGENTS
+            </div>
+        </section>
+
+        <section id="workflow">
+            <h2>🔄 Workflow d'Orchestration</h2>
+            <p>Séquence complète d'une orchestration multi-agents : initialisation du swarm, spawn des agents, orchestration de tâche, et recherche mémoire.</p>
+            <div class="mermaid">
+sequenceDiagram
+    autonumber
+    participant U as 👤 User
+    participant CLI as 🖥️ CLI
+    participant MCP as 🔌 MCP
+    participant SW as 🐝 Swarm
+    participant A1 as 🤖 Coordinator
+    participant A2 as 💻 Coder
+    participant MEM as 🧠 Memory
+
+    rect rgb(240, 248, 255)
+        Note over U,MEM: Initialisation
+        U->>CLI: swarm init --topology mesh
+        CLI->>MCP: swarm_init()
+        MCP->>SW: Créer swarm
+        SW-->>CLI: ✅ swarm-id
+    end
+
+    rect rgb(255, 248, 240)
+        Note over U,MEM: Spawn Agents
+        U->>CLI: agent spawn --type coordinator
+        CLI->>MCP: agent_spawn()
+        MCP->>SW: Créer agent
+        SW->>A1: Init
+        A1-->>CLI: ✅ agent ready
+    end
+
+    rect rgb(248, 255, 240)
+        Note over U,MEM: Orchestration
+        U->>CLI: task_orchestrate("Task")
+        CLI->>MCP: orchestrate()
+        MCP->>SW: Distribuer
+        SW->>A1: Coordonner
+        A1->>A2: Déléguer
+        A2->>MEM: Get context
+        MEM-->>A2: Data
+        A2->>MEM: Store result
+        A2-->>A1: ✅ Done
+        A1-->>CLI: ✅ Complete
+    end
+            </div>
+        </section>
+
+        <section id="components">
+            <h2>📦 Diagramme des Composants</h2>
+            <p>Organisation des composants par couches : Interface, Core, Intelligence, Data, et Pool d'Agents.</p>
+            <div class="mermaid">
+graph LR
+    subgraph EXTERNAL["Interfaces"]
+        CLI_EXT["CLI"]
+        CLAUDE_EXT["Claude Code"]
+    end
+
+    subgraph INTERFACE["Interface Layer"]
+        MCP["MCP Server"]
+    end
+
+    subgraph CORE["Core Layer"]
+        SWARM_MGR["Swarm Manager"]
+        AGENT_MGR["Agent Manager"]
+        TASK_MGR["Task Manager"]
+        ROUTER["Router"]
+    end
+
+    subgraph INTELLIGENCE["Intelligence"]
+        NEURAL["Neural Layer"]
+        PATTERNS["Pattern Matcher"]
+    end
+
+    subgraph DATA["Data Layer"]
+        MEMORY["Memory Store"]
+        VECTOR["Vector Index"]
+    end
+
+    subgraph AGENTS["Agents"]
+        AG_COORD["Coordinator"]
+        AG_CODE["Coder"]
+        AG_TEST["Tester"]
+    end
+
+    CLI_EXT --> MCP
+    CLAUDE_EXT --> MCP
+    MCP --> SWARM_MGR
+    MCP --> AGENT_MGR
+    MCP --> TASK_MGR
+    SWARM_MGR --> AGENT_MGR
+    TASK_MGR --> ROUTER
+    ROUTER --> AGENT_MGR
+    ROUTER --> PATTERNS
+    AGENT_MGR --> AGENTS
+    NEURAL --> MEMORY
+    PATTERNS --> VECTOR
+    AG_COORD --> MEMORY
+    AG_CODE --> MEMORY
+    AG_TEST --> MEMORY
+            </div>
+        </section>
+
+        <section id="topology">
+            <h2>🔷 Topologies de Swarm</h2>
+            <p>Les 5 topologies supportées : Mesh (tous connectés), Hierarchical (leader/workers), Ring (circulaire), Star (hub central), Adaptive (dynamique).</p>
+            <div class="mermaid">
+graph TB
+    subgraph MESH["MESH - Tous connectés"]
+        M1((1)) <--> M2((2))
+        M1 <--> M3((3))
+        M2 <--> M3
+        M1 <--> M4((4))
+        M2 <--> M4
+        M3 <--> M4
+    end
+
+    subgraph HIERARCHICAL["HIERARCHICAL - Leader"]
+        H1((L)) --> H2((W1))
+        H1 --> H3((W2))
+        H1 --> H4((W3))
+    end
+
+    subgraph RING["RING - Circulaire"]
+        R1((1)) --> R2((2))
+        R2 --> R3((3))
+        R3 --> R4((4))
+        R4 --> R1
+    end
+
+    subgraph STAR["STAR - Hub"]
+        S1((Hub)) <--> S2((N1))
+        S1 <--> S3((N2))
+        S1 <--> S4((N3))
+    end
+
+    style M1 fill:#2196f3,color:#fff
+    style M2 fill:#2196f3,color:#fff
+    style M3 fill:#2196f3,color:#fff
+    style M4 fill:#2196f3,color:#fff
+    style H1 fill:#ff9800,color:#fff
+    style H2 fill:#ffb74d
+    style H3 fill:#ffb74d
+    style H4 fill:#ffb74d
+    style R1 fill:#f44336,color:#fff
+    style R2 fill:#f44336,color:#fff
+    style R3 fill:#f44336,color:#fff
+    style R4 fill:#f44336,color:#fff
+    style S1 fill:#9c27b0,color:#fff
+    style S2 fill:#ce93d8
+    style S3 fill:#ce93d8
+    style S4 fill:#ce93d8
+            </div>
+        </section>
+
+        <section id="memory">
+            <h2>🧠 Système de Mémoire HNSW</h2>
+            <p>Architecture du système de mémoire vectorielle avec indexation HNSW pour une recherche sémantique 150x-12,500x plus rapide.</p>
+            <div class="mermaid">
+flowchart TB
+    subgraph INPUT["Entrée"]
+        STORE["memory store"]
+        SEARCH["memory search"]
+    end
+
+    subgraph PROCESS["Traitement"]
+        EMBED["Embedding<br/>128 dimensions"]
+        HNSW["HNSW Graph<br/>Multi-layer"]
+    end
+
+    subgraph STORAGE["Stockage"]
+        SQLITE[("SQLite<br/>memory.db")]
+        INDEX[("hnsw.index")]
+    end
+
+    subgraph OUTPUT["Sortie"]
+        RESULTS["Résultats<br/>score: 0.76..."]
+    end
+
+    subgraph PERF["Performance"]
+        SPEED["150x-12,500x<br/>plus rapide"]
+        COMPLEX["O(log n)"]
+    end
+
+    STORE --> EMBED
+    SEARCH --> EMBED
+    EMBED --> HNSW
+    HNSW --> SQLITE
+    HNSW --> INDEX
+    INDEX --> RESULTS
+    HNSW -.-> PERF
+
+    style SQLITE fill:#2196f3,color:#fff
+    style INDEX fill:#ff9800,color:#fff
+    style EMBED fill:#4caf50,color:#fff
+    style RESULTS fill:#9c27b0,color:#fff
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Claude-Flow Datligent - Documentation générée automatiquement</p>
+        <p><a href="https://github.com/ematavfr/claude-flow-datligent">GitHub Repository</a></p>
+    </footer>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            },
+            sequence: {
+                useMaxWidth: true,
+                showSequenceNumbers: true
+            }
+        });
+    </script>
+</body>
+</html>

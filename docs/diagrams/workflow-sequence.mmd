@@ -1,0 +1,97 @@
+---
+title: Claude-Flow - Séquence d'Orchestration Multi-Agents
+---
+
+sequenceDiagram
+    autonumber
+
+    participant U as 👤 Utilisateur
+    participant CLI as 🖥️ CLI / Claude Code
+    participant MCP as 🔌 MCP Server
+    participant SW as 🐝 Swarm Engine
+    participant RT as 🎯 Router
+    participant A1 as 🤖 Coordinator
+    participant A2 as 💻 Coder
+    participant A3 as 🧪 Tester
+    participant MEM as 🧠 Memory (HNSW)
+
+    rect rgb(240, 248, 255)
+        Note over U,MEM: Phase 1: Initialisation du Swarm
+        U->>CLI: swarm init --topology mesh
+        CLI->>MCP: swarm_init(topology: mesh)
+        MCP->>SW: Créer swarm
+        SW->>SW: Configurer topologie
+        SW->>MEM: Initialiser namespace
+        SW-->>MCP: swarm-id: xxx
+        MCP-->>CLI: ✅ Swarm initialisé
+    end
+
+    rect rgb(255, 248, 240)
+        Note over U,MEM: Phase 2: Spawn des Agents
+        U->>CLI: agent spawn --type coordinator
+        CLI->>MCP: agent_spawn(type: coordinator)
+        MCP->>SW: Créer agent
+        SW->>A1: Initialiser (capabilities, neural-network)
+        A1-->>SW: Agent ready
+        SW-->>MCP: agent-id: xxx
+        MCP-->>CLI: ✅ Agent spawné
+
+        U->>CLI: agent spawn --type coder
+        CLI->>MCP: agent_spawn(type: coder)
+        MCP->>SW: Créer agent
+        SW->>A2: Initialiser
+        A2-->>SW: Agent ready
+        SW-->>CLI: ✅ Agent spawné
+
+        U->>CLI: agent spawn --type tester
+        CLI->>MCP: agent_spawn(type: tester)
+        MCP->>SW: Créer agent
+        SW->>A3: Initialiser
+        A3-->>SW: Agent ready
+        SW-->>CLI: ✅ Agent spawné
+    end
+
+    rect rgb(248, 255, 240)
+        Note over U,MEM: Phase 3: Orchestration de Tâche
+        U->>CLI: task_orchestrate("Implémenter feature X")
+        CLI->>MCP: task_orchestrate(task, strategy: adaptive)
+        MCP->>RT: Router la tâche
+
+        RT->>MEM: Recherche sémantique patterns
+        MEM-->>RT: Patterns similaires (score: 0.85)
+        RT->>RT: Analyser keywords + ML routing
+        RT-->>MCP: Agent recommandé: coder (88%)
+
+        MCP->>SW: Distribuer aux agents
+        SW->>A1: Coordonner l'exécution
+        A1->>A2: Déléguer: implémenter
+        A2->>MEM: Récupérer contexte
+        MEM-->>A2: Requirements, patterns
+        A2->>A2: Générer code
+        A2->>MEM: Stocker résultat
+        A2-->>A1: ✅ Code implémenté
+
+        A1->>A3: Déléguer: tester
+        A3->>MEM: Récupérer code
+        MEM-->>A3: Code source
+        A3->>A3: Exécuter tests
+        A3->>MEM: Stocker résultats tests
+        A3-->>A1: ✅ Tests passés
+
+        A1-->>SW: Tâche complétée
+        SW-->>MCP: Résultats agrégés
+        MCP-->>CLI: ✅ Orchestration terminée
+        CLI-->>U: Résumé des résultats
+    end
+
+    rect rgb(255, 240, 248)
+        Note over U,MEM: Phase 4: Recherche Mémoire
+        U->>CLI: memory search "performance"
+        CLI->>MCP: memory_search(query)
+        MCP->>MEM: Recherche HNSW
+        MEM->>MEM: Générer embedding query
+        MEM->>MEM: Recherche vectorielle O(log n)
+        MEM-->>MCP: Résultats (score: 0.76, 0.73, ...)
+        MCP-->>CLI: Top 5 résultats
+        CLI-->>U: Afficher résultats
+    end

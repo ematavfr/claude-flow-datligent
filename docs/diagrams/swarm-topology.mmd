@@ -1,0 +1,130 @@
+---
+title: Claude-Flow - Topologies de Swarm
+---
+
+graph TB
+    subgraph MESH["🔷 Topologie MESH"]
+        direction TB
+        M1((Agent 1))
+        M2((Agent 2))
+        M3((Agent 3))
+        M4((Agent 4))
+        M5((Agent 5))
+
+        M1 <--> M2
+        M1 <--> M3
+        M1 <--> M4
+        M1 <--> M5
+        M2 <--> M3
+        M2 <--> M4
+        M2 <--> M5
+        M3 <--> M4
+        M3 <--> M5
+        M4 <--> M5
+    end
+
+    subgraph HIERARCHICAL["🔶 Topologie HIERARCHICAL"]
+        direction TB
+        H1((Leader))
+        H2((Worker 1))
+        H3((Worker 2))
+        H4((Worker 3))
+        H5((Worker 4))
+
+        H1 --> H2
+        H1 --> H3
+        H1 --> H4
+        H1 --> H5
+    end
+
+    subgraph RING["🔴 Topologie RING"]
+        direction TB
+        R1((Agent 1))
+        R2((Agent 2))
+        R3((Agent 3))
+        R4((Agent 4))
+        R5((Agent 5))
+
+        R1 --> R2
+        R2 --> R3
+        R3 --> R4
+        R4 --> R5
+        R5 --> R1
+    end
+
+    subgraph STAR["⭐ Topologie STAR"]
+        direction TB
+        S1((Hub))
+        S2((Node 1))
+        S3((Node 2))
+        S4((Node 3))
+        S5((Node 4))
+
+        S1 <--> S2
+        S1 <--> S3
+        S1 <--> S4
+        S1 <--> S5
+    end
+
+    subgraph ADAPTIVE["🔄 Topologie ADAPTIVE"]
+        direction TB
+        A1((Controller))
+        A2((Agent A))
+        A3((Agent B))
+        A4((Agent C))
+
+        A1 -.->|"adapte"| A2
+        A1 -.->|"adapte"| A3
+        A1 -.->|"adapte"| A4
+        A2 <-.->|"dynamique"| A3
+        A3 <-.->|"dynamique"| A4
+    end
+
+    %% Descriptions
+    MESH_DESC["Tous les agents connectés<br/>Collaboration intensive<br/>Haute redondance"]
+    HIERARCHICAL_DESC["Leader coordonne<br/>Tâches structurées<br/>Délégation claire"]
+    RING_DESC["Communication circulaire<br/>Pipeline séquentiel<br/>Ordre défini"]
+    STAR_DESC["Hub central<br/>Coordination centralisée<br/>Point unique"]
+    ADAPTIVE_DESC["Changement dynamique<br/>Auto-optimisation<br/>Charge variable"]
+
+    MESH --- MESH_DESC
+    HIERARCHICAL --- HIERARCHICAL_DESC
+    RING --- RING_DESC
+    STAR --- STAR_DESC
+    ADAPTIVE --- ADAPTIVE_DESC
+
+    %% Styles
+    style M1 fill:#2196f3,color:#fff
+    style M2 fill:#2196f3,color:#fff
+    style M3 fill:#2196f3,color:#fff
+    style M4 fill:#2196f3,color:#fff
+    style M5 fill:#2196f3,color:#fff
+
+    style H1 fill:#ff9800,color:#fff
+    style H2 fill:#ffb74d
+    style H3 fill:#ffb74d
+    style H4 fill:#ffb74d
+    style H5 fill:#ffb74d
+
+    style R1 fill:#f44336,color:#fff
+    style R2 fill:#f44336,color:#fff
+    style R3 fill:#f44336,color:#fff
+    style R4 fill:#f44336,color:#fff
+    style R5 fill:#f44336,color:#fff
+
+    style S1 fill:#9c27b0,color:#fff
+    style S2 fill:#ce93d8
+    style S3 fill:#ce93d8
+    style S4 fill:#ce93d8
+    style S5 fill:#ce93d8
+
+    style A1 fill:#4caf50,color:#fff
+    style A2 fill:#81c784
+    style A3 fill:#81c784
+    style A4 fill:#81c784
+
+    style MESH_DESC fill:#e3f2fd,stroke:#1565c0
+    style HIERARCHICAL_DESC fill:#fff3e0,stroke:#e65100
+    style RING_DESC fill:#ffebee,stroke:#c62828
+    style STAR_DESC fill:#f3e5f5,stroke:#7b1fa2
+    style ADAPTIVE_DESC fill:#e8f5e9,stroke:#2e7d32

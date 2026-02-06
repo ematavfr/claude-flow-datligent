@@ -1,0 +1,158 @@
+---
+title: Claude-Flow Datligent - Architecture Multi-Agents
+---
+
+flowchart TB
+    subgraph USER["👤 Utilisateur"]
+        CLI["CLI Claude-Flow"]
+        CLAUDE_CODE["Claude Code"]
+    end
+
+    subgraph MCP_LAYER["🔌 Couche MCP (Model Context Protocol)"]
+        MCP_SERVER["MCP Server<br/>npx claude-flow mcp start"]
+        MCP_TOOLS["MCP Tools<br/>• swarm_init<br/>• agent_spawn<br/>• task_orchestrate<br/>• memory_store<br/>• memory_search"]
+    end
+
+    subgraph SWARM_ENGINE["🐝 Swarm Engine"]
+        direction TB
+
+        subgraph TOPOLOGY["Topologies Disponibles"]
+            MESH["Mesh<br/>Tous connectés"]
+            HIERARCHICAL["Hierarchical<br/>Leader + Workers"]
+            RING["Ring<br/>Circulaire"]
+            STAR["Star<br/>Hub central"]
+            ADAPTIVE["Adaptive<br/>Dynamique"]
+        end
+
+        subgraph CONSENSUS["Algorithmes de Consensus"]
+            RAFT["Raft"]
+            BYZANTINE["Byzantine FT"]
+            GOSSIP["Gossip"]
+            CRDT["CRDT"]
+            QUORUM["Quorum"]
+        end
+
+        MESSAGE_BUS["Message Bus<br/>Protocol Layer"]
+    end
+
+    subgraph AGENTS["🤖 Agents Spécialisés"]
+        direction LR
+
+        subgraph CORE_AGENTS["Core"]
+            COORDINATOR["Coordinator<br/>swarm-leader"]
+            ARCHITECT["Architect<br/>system-architect"]
+            CODER["Coder<br/>dev-coder"]
+        end
+
+        subgraph QUALITY_AGENTS["Quality"]
+            TESTER["Tester<br/>qa-tester"]
+            REVIEWER["Reviewer<br/>code-reviewer"]
+        end
+
+        subgraph SUPPORT_AGENTS["Support"]
+            RESEARCHER["Researcher<br/>tech-researcher"]
+            ANALYST["Analyst"]
+            OPTIMIZER["Optimizer"]
+        end
+    end
+
+    subgraph TASK_SYSTEM["📋 Task Orchestration"]
+        ROUTER["Intelligent Router<br/>• Keyword matching<br/>• Semantic similarity<br/>• ML-based routing"]
+        STRATEGY["Strategy Selector<br/>• Parallel<br/>• Sequential<br/>• Adaptive"]
+        ASSIGNMENT["Agent Assignment<br/>• Capability matching<br/>• Load balancing"]
+        MONITOR["Execution Monitor<br/>• Progress tracking<br/>• Error handling"]
+    end
+
+    subgraph MEMORY_SYSTEM["🧠 Memory System (HNSW)"]
+        direction TB
+        SQLITE["SQLite Database<br/>memory.db"]
+        HNSW_INDEX["HNSW Index<br/>128-dim vectors<br/>150x-12,500x faster"]
+
+        subgraph NAMESPACES["Namespaces"]
+            NS_SWARM["swarm/api-project/"]
+            NS_CONFIG["project/config/"]
+            NS_BENCH["benchmark/"]
+        end
+
+        EMBEDDINGS["Embedding Model<br/>hash-fallback (128-dim)"]
+    end
+
+    subgraph NEURAL_LAYER["🧬 Neural Layer"]
+        SONA["SONA Coordinator<br/>Self-Organizing Neural"]
+        REASONING["ReasoningBank<br/>Pattern Storage"]
+        FLASH_ATTN["Flash Attention<br/>• batchCosineSim<br/>• softmax<br/>• topK"]
+        COGNITIVE["Cognitive Patterns<br/>• Convergent<br/>• Divergent<br/>• Lateral<br/>• Adaptive"]
+    end
+
+    subgraph STORAGE["💾 Stockage Persistant"]
+        SWARM_DIR[".swarm/<br/>• memory.db<br/>• hnsw.index<br/>• state.json"]
+        CLAUDE_DIR[".claude/<br/>• agents/<br/>• skills/<br/>• commands/"]
+        FLOW_DIR[".claude-flow/<br/>• config.yaml<br/>• sessions/<br/>• logs/"]
+    end
+
+    %% Connexions Utilisateur
+    CLI --> MCP_SERVER
+    CLAUDE_CODE --> MCP_SERVER
+
+    %% Connexions MCP
+    MCP_SERVER --> MCP_TOOLS
+    MCP_TOOLS --> SWARM_ENGINE
+    MCP_TOOLS --> MEMORY_SYSTEM
+    MCP_TOOLS --> TASK_SYSTEM
+
+    %% Connexions Swarm
+    TOPOLOGY --> MESSAGE_BUS
+    CONSENSUS --> MESSAGE_BUS
+    MESSAGE_BUS --> AGENTS
+
+    %% Connexions Agents
+    COORDINATOR --> ARCHITECT
+    COORDINATOR --> CODER
+    COORDINATOR --> TESTER
+    ARCHITECT --> CODER
+    CODER --> TESTER
+    TESTER --> REVIEWER
+    RESEARCHER --> COORDINATOR
+
+    %% Connexions Task System
+    ROUTER --> STRATEGY
+    STRATEGY --> ASSIGNMENT
+    ASSIGNMENT --> AGENTS
+    MONITOR --> MEMORY_SYSTEM
+
+    %% Connexions Memory
+    SQLITE --> HNSW_INDEX
+    HNSW_INDEX --> NAMESPACES
+    EMBEDDINGS --> HNSW_INDEX
+    MEMORY_SYSTEM --> NEURAL_LAYER
+
+    %% Connexions Neural
+    SONA --> REASONING
+    REASONING --> FLASH_ATTN
+    FLASH_ATTN --> COGNITIVE
+    NEURAL_LAYER --> AGENTS
+
+    %% Connexions Storage
+    SWARM_ENGINE --> SWARM_DIR
+    MEMORY_SYSTEM --> SWARM_DIR
+    AGENTS --> CLAUDE_DIR
+    TASK_SYSTEM --> FLOW_DIR
+
+    %% Styles
+    classDef userClass fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef mcpClass fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef swarmClass fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    classDef agentClass fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    classDef taskClass fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef memoryClass fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    classDef neuralClass fill:#f1f8e9,stroke:#558b2f,stroke-width:2px
+    classDef storageClass fill:#eceff1,stroke:#546e7a,stroke-width:2px
+
+    class CLI,CLAUDE_CODE userClass
+    class MCP_SERVER,MCP_TOOLS mcpClass
+    class MESH,HIERARCHICAL,RING,STAR,ADAPTIVE,RAFT,BYZANTINE,GOSSIP,CRDT,QUORUM,MESSAGE_BUS swarmClass
+    class COORDINATOR,ARCHITECT,CODER,TESTER,REVIEWER,RESEARCHER,ANALYST,OPTIMIZER agentClass
+    class ROUTER,STRATEGY,ASSIGNMENT,MONITOR taskClass
+    class SQLITE,HNSW_INDEX,NS_SWARM,NS_CONFIG,NS_BENCH,EMBEDDINGS memoryClass
+    class SONA,REASONING,FLASH_ATTN,COGNITIVE neuralClass
+    class SWARM_DIR,CLAUDE_DIR,FLOW_DIR storageClass

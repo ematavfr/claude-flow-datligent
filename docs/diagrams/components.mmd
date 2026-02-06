@@ -1,0 +1,105 @@
+---
+title: Claude-Flow Datligent - Diagramme des Composants
+---
+
+graph LR
+    subgraph EXTERNAL["Interfaces Externes"]
+        direction TB
+        CLI_EXT["fa:fa-terminal CLI"]
+        CLAUDE_EXT["fa:fa-robot Claude Code"]
+        GITHUB_EXT["fa:fa-github GitHub"]
+    end
+
+    subgraph INTERFACE["Couche Interface"]
+        direction TB
+        MCP["fa:fa-plug MCP Server<br/>(Model Context Protocol)"]
+        REST["fa:fa-globe REST API<br/>(optionnel)"]
+    end
+
+    subgraph CORE["Couche Core"]
+        direction TB
+
+        subgraph ORCHESTRATION["Orchestration"]
+            SWARM_MGR["fa:fa-sitemap Swarm Manager"]
+            AGENT_MGR["fa:fa-users Agent Manager"]
+            TASK_MGR["fa:fa-tasks Task Manager"]
+        end
+
+        subgraph COORDINATION["Coordination"]
+            TOPOLOGY["fa:fa-project-diagram Topology Controller"]
+            CONSENSUS["fa:fa-handshake Consensus Engine"]
+            ROUTER["fa:fa-route Intelligent Router"]
+        end
+    end
+
+    subgraph INTELLIGENCE["Couche Intelligence"]
+        direction TB
+        NEURAL["fa:fa-brain Neural Layer<br/>(SONA)"]
+        LEARNING["fa:fa-graduation-cap Learning Engine"]
+        PATTERNS["fa:fa-puzzle-piece Pattern Matcher"]
+    end
+
+    subgraph DATA["Couche Données"]
+        direction TB
+        MEMORY["fa:fa-database Memory Store<br/>(SQLite)"]
+        VECTOR["fa:fa-vector-square Vector Index<br/>(HNSW)"]
+        SESSIONS["fa:fa-history Session Store"]
+    end
+
+    subgraph AGENTS["Pool d'Agents"]
+        direction TB
+        AG_COORD["fa:fa-crown Coordinator"]
+        AG_ARCH["fa:fa-drafting-compass Architect"]
+        AG_CODE["fa:fa-code Coder"]
+        AG_TEST["fa:fa-vial Tester"]
+        AG_REV["fa:fa-search Reviewer"]
+        AG_RES["fa:fa-book Researcher"]
+    end
+
+    %% Connexions Externes
+    CLI_EXT --> MCP
+    CLAUDE_EXT --> MCP
+    GITHUB_EXT --> MCP
+
+    %% Interface vers Core
+    MCP --> SWARM_MGR
+    MCP --> AGENT_MGR
+    MCP --> TASK_MGR
+    REST --> SWARM_MGR
+
+    %% Core interne
+    SWARM_MGR --> TOPOLOGY
+    SWARM_MGR --> CONSENSUS
+    AGENT_MGR --> AGENTS
+    TASK_MGR --> ROUTER
+    ROUTER --> AGENT_MGR
+
+    %% Core vers Intelligence
+    ROUTER --> PATTERNS
+    AGENT_MGR --> NEURAL
+    PATTERNS --> LEARNING
+
+    %% Intelligence vers Data
+    NEURAL --> MEMORY
+    LEARNING --> MEMORY
+    PATTERNS --> VECTOR
+
+    %% Data interne
+    MEMORY --> VECTOR
+    MEMORY --> SESSIONS
+
+    %% Agents vers Data
+    AG_COORD --> MEMORY
+    AG_ARCH --> MEMORY
+    AG_CODE --> MEMORY
+    AG_TEST --> MEMORY
+    AG_REV --> MEMORY
+    AG_RES --> MEMORY
+
+    %% Styles
+    style EXTERNAL fill:#e3f2fd,stroke:#1565c0
+    style INTERFACE fill:#f3e5f5,stroke:#7b1fa2
+    style CORE fill:#fff3e0,stroke:#e65100
+    style INTELLIGENCE fill:#e8f5e9,stroke:#2e7d32
+    style DATA fill:#fce4ec,stroke:#c2185b
+    style AGENTS fill:#f1f8e9,stroke:#558b2f
